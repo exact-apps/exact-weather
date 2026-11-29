@@ -1,16 +1,16 @@
 # Exact Weather
 
-A lightweight weather dashboard hosted as a static GitHub Pages site.
+A lightweight weather dashboard hosted on GitHub Pages and deployed automatically with GitHub Actions.
 
 ## Run locally
 Open `index.html` in a browser, or serve this folder over HTTPS.
 
-## Publish with GitHub Pages
-1. In this repository, open **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch **main** and folder **/(root)**, then Save.
-4. After GitHub finishes deploying, the site will be available at:
-   https://exact-apps.github.io/exact-weather/
+## Deployment
+Every push to `main` runs **.github/workflows/deploy.yml**. The workflow builds the static site artifact and deploys it to GitHub Pages. You can also run it manually from the repository's **Actions** tab using **Deploy Exact Weather to GitHub Pages**.
+
+If this is the first deployment, make sure **Settings → Pages → Build and deployment → Source** is set to **GitHub Actions**.
+
+Site URL: https://exact-apps.github.io/exact-weather/
 
 ## Data sources
 - Forecast: Open-Meteo Forecast API (no API key).
