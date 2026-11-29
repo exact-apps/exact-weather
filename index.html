@@ -12,7 +12,7 @@ main[data-layout="custom"] .section.is-hidden{display:none!important}
 @media(max-width:760px){main{padding:16px 14px 48px}.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dayrow{grid-template-columns:1fr .9fr .7fr .7fr}.dayrow .desc{display:none}.settings-grid{grid-template-columns:1fr}}@media(max-width:430px){.top{align-items:flex-start}.top-actions .btn{padding:8px}.hero-main{padding:19px}.hero-side{gap:8px}.metric{padding:11px}.dayrow{font-size:.82rem;gap:6px}}
 </style></head>
 <body><main>
-<header class="top"><div><div class="brand">EXACT <span>WEATHER</span></div><div class="sub small">Clear forecasts. Useful detail. No paid APIs.</div></div><div class="top-actions"><button class="btn" id="refresh">↻ Refresh</button><button class="iconbtn" id="settingsToggle" aria-label="Settings">⚙</button></div></header>
+<header class="top"><div><div class="brand">EXACT <span>WEATHER</span></div><div class="sub small">Clear forecasts. Useful detail. No paid APIs.</div></div><div class="top-actions"><button class="btn" id="refresh"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5 9a7 7 0 0 1 13-3l2 6M4 12l2 6a7 7 0 0 0 13-3"/></svg> Refresh</button><button class="iconbtn" id="settingsToggle" aria-label="Settings"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13a7 7 0 0 0 0-2l2-1-2-4-2 1a7 7 0 0 0-2-1l-.3-2h-5L9 6a7 7 0 0 0-2 1L5 6l-2 4 2 1a7 7 0 0 0 0 2l-2 1 2 4 2-1a7 7 0 0 0 2 1l.7 2h5l.3-2a7 7 0 0 0 2-1l2 1 2-4z"/></svg></button></div></header>
 <div class="searchbar"><input id="placeSearch" placeholder="Search a town or city" aria-label="Search a town or city"><button class="btn primary" id="searchBtn">Search</button><button class="btn" id="locBtn" title="Use current location">◎</button></div>
 <div id="status" class="status" role="status" aria-live="polite">Loading weather…</div><div id="localDateTime" class="small muted"></div>
 <div class="favs" id="favourites"></div>
@@ -62,7 +62,6 @@ main[data-layout="custom"] .section.is-hidden{display:none!important}
 <script>
 const $=id=>document.getElementById(id), KEY='exactWeatherPrefsV2', CACHE='exactWeatherCacheV2';
 const weatherText={0:'Clear sky',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Depositing rime fog',51:'Light drizzle',53:'Drizzle',55:'Dense drizzle',56:'Freezing drizzle',57:'Dense freezing drizzle',61:'Slight rain',63:'Moderate rain',65:'Heavy rain',66:'Freezing rain',67:'Heavy freezing rain',71:'Slight snow',73:'Moderate snow',75:'Heavy snow',77:'Snow grains',80:'Rain showers',81:'Moderate showers',82:'Violent showers',85:'Snow showers',86:'Heavy snow showers',95:'Thunderstorm',96:'Thunderstorm with hail',99:'Thunderstorm with heavy hail'};
-const icons={0:'☀',1:'🌤',2:'⛅',3:'☁',45:'🌫',48:'🌫',51:'🌦',53:'🌦',55:'🌧',61:'🌦',63:'🌧',65:'🌧',71:'🌨',73:'❄',75:'❄',80:'🌦',81:'🌧',82:'🌧',95:'⛈',96:'⛈',99:'⛈'};
 let prefs=JSON.parse(localStorage.getItem(KEY)||'{}'), current={lat:51.5072,lon:-.1276,name:'London'}, weather=null, air=null;
 const getTemp=()=>prefs.temp||'celsius', getWind=()=>prefs.wind||'kmh', tempUnit=()=>getTemp()==='fahrenheit'?'°F':'°C', windUnit=()=>getWind()==='mph'?'mph':'km/h';
 
