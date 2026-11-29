@@ -10,6 +10,69 @@ main[data-layout="minimal"] .hero-side,main[data-layout="minimal"] #todaySection
 main[data-layout="custom"] .section.is-hidden{display:none!important}
 .section-toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.section-toggles label{font-size:.85rem;color:var(--muted)}
 @media(max-width:760px){main{padding:16px 14px 48px}.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dayrow{grid-template-columns:1fr .9fr .7fr .7fr}.dayrow .desc{display:none}.settings-grid{grid-template-columns:1fr}}@media(max-width:430px){.top{align-items:flex-start}.top-actions .btn{padding:8px}.hero-main{padding:19px}.hero-side{gap:8px}.metric{padding:11px}.dayrow{font-size:.82rem;gap:6px}}
+
+/* Exact Weather — playful, scene-led visual refresh */
+:root{--bg:#0a1020;--panel:#121d33;--panel2:#1b2943;--text:#f4f7ff;--muted:#aab7ce;--line:rgba(194,216,255,.14);--soft:#d9e9ff;--accent:#eaf4ff;--yellow:#ffd36e;--orange:#ffad72;--red:#ff777e;--green:#83dfb4}
+:root.light{--bg:#eef3fa;--panel:#fff;--panel2:#f1f5fb;--text:#17243b;--muted:#65758e;--line:#dbe4f0;--soft:#243956;--accent:#17243b}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(62,119,183,.18),transparent 36%),var(--bg);letter-spacing:.005em}
+main{max-width:1180px;padding-top:25px}
+.top{border:0;padding-bottom:16px}
+.brand{font-size:1.12rem;letter-spacing:.16em}
+.brand span{color:#8fc9ff}
+.top-actions .btn,.iconbtn,.btn{border-radius:14px;transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.btn:hover,.iconbtn:hover,.fav:hover{transform:translateY(-2px);border-color:rgba(143,201,255,.6)}
+.btn.primary{background:linear-gradient(135deg,#bce7ff,#77b8ef);color:#102039;border:0;box-shadow:0 7px 22px rgba(85,165,231,.2)}
+.searchbar{margin:18px 0 8px}
+.searchbar input,.field input,.field select{border-radius:14px;background:var(--panel);border-color:var(--line)}
+.status{min-height:22px}
+.hero{gap:14px;margin:18px 0 24px;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr)}
+.card{border-radius:22px;border-color:var(--line);box-shadow:0 12px 36px rgba(0,0,0,.10)}
+.hero-main{position:relative;isolation:isolate;overflow:hidden;min-height:300px;padding:27px;background:linear-gradient(125deg,#244e77 0%,#183557 52%,#12213d 100%);border:1px solid rgba(180,220,255,.24);box-shadow:0 18px 48px rgba(5,15,35,.28)}
+:root.light .hero-main{background:linear-gradient(125deg,#b9e5ff 0%,#83c6f2 48%,#608fc7 100%);color:#11233e;border-color:rgba(57,107,156,.18)}
+.hero-main:before{content:"";position:absolute;z-index:-1;width:220px;height:220px;right:7%;top:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8d8 0%,#ffe18b 26%,#ffb65f 58%,rgba(255,172,83,.08) 72%);box-shadow:0 0 75px rgba(255,195,103,.25);animation:orb-float 8s ease-in-out infinite}
+.hero-main:after{content:"";position:absolute;z-index:0;width:155px;height:43px;right:6%;bottom:36px;border-radius:50px;background:linear-gradient(180deg,#f2f8ff,#b5d3e8);box-shadow:22px -22px 0 -7px #e9f4ff,65px -9px 0 -2px #d7eafa,0 12px 28px rgba(4,18,40,.18);opacity:.92;animation:cloud-drift 11s ease-in-out infinite}
+.hero-main>*{position:relative;z-index:1}
+.hero-main .eyebrow,.hero-main .small.muted{color:rgba(245,250,255,.76)}
+:root.light .hero-main .eyebrow,:root.light .hero-main .small.muted{color:rgba(17,35,62,.72)}
+.hero-main .btn{background:rgba(255,255,255,.15);color:inherit;border-color:rgba(255,255,255,.28);backdrop-filter:blur(8px)}
+.hero-temp{font-size:clamp(4.4rem,10vw,7rem);font-weight:720;letter-spacing:-.085em;margin:19px 0 2px;text-shadow:0 5px 25px rgba(0,0,0,.12)}
+.condition{font-size:1.18rem;font-weight:600}
+.condition .wx-icon{width:32px;height:32px;margin-right:5px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.12))}
+.hero-meta{gap:13px 18px;color:rgba(245,250,255,.82)}
+:root.light .hero-meta{color:rgba(17,35,62,.78)}
+.hero-meta span{padding:5px 0}
+.hero-side{gap:12px}
+.metric{border-radius:19px;padding:16px;background:linear-gradient(145deg,var(--panel2),var(--panel));border-color:var(--line);box-shadow:inset 0 1px rgba(255,255,255,.04)}
+.metric .value,.card .value{font-size:1.7rem;font-weight:720;letter-spacing:-.04em}
+.eyebrow{letter-spacing:.14em;font-size:.69rem}
+.section{margin-top:25px}
+.section-head{margin-bottom:12px}
+.section h2{font-size:1.08rem;letter-spacing:-.02em}
+.section-head .small{font-size:.78rem}
+.section-toggle{border-radius:12px}
+.grid{gap:12px}
+.grid>.card{background:linear-gradient(145deg,var(--panel),var(--panel2));border-radius:18px;min-height:94px}
+.hourly{gap:11px;padding:3px 1px 12px}
+.hour{flex-basis:88px;border-radius:18px;padding:14px 9px;background:linear-gradient(160deg,var(--panel2),var(--panel));border-color:var(--line);transition:transform .2s ease}
+.hour:hover{transform:translateY(-3px)}
+.hour .hicon{margin:10px 0}
+.hour .wx-icon{width:31px;height:31px}
+.dayrow{padding:14px 7px;border-color:var(--line)}
+details{border-bottom:1px solid var(--line)}
+details:last-child{border:0}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] summary{color:var(--accent)}
+.pill,.fav{border-radius:999px}
+.fav{padding:8px 14px;background:var(--panel);border-color:var(--line)}
+.fav.active{background:rgba(119,184,239,.16);border-color:#77b8ef}
+.warning,.notice{border-radius:14px}
+.footer{border-color:var(--line)}
+:focus-visible{outline:3px solid #83c9ff;outline-offset:3px}
+@keyframes orb-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.025)}}
+@keyframes cloud-drift{0%,100%{transform:translateX(0)}50%{transform:translateX(-12px)}}
+@media(max-width:760px){main{padding:15px 13px 42px}.hero{grid-template-columns:1fr}.hero-main{min-height:280px;padding:21px}.hero-main:before{width:165px;height:165px;right:4%;top:25px}.hero-main:after{right:2%;bottom:28px;transform:scale(.82);transform-origin:right bottom}.hero-temp{font-size:clamp(4rem,17vw,6rem)}.hero-side{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head>
 <body><main>
 <header class="top"><div><div class="brand">EXACT <span>WEATHER</span></div><div class="sub small">Clear forecasts. Useful detail. No paid APIs.</div></div><div class="top-actions"><button class="btn" id="refresh"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5 9a7 7 0 0 1 13-3l2 6M4 12l2 6a7 7 0 0 0 13-3"/></svg> Refresh</button><button class="iconbtn" id="settingsToggle" aria-label="Settings"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13a7 7 0 0 0 0-2l2-1-2-4-2 1a7 7 0 0 0-2-1l-.3-2h-5L9 6a7 7 0 0 0-2 1L5 6l-2 4 2 1a7 7 0 0 0 0 2l-2 1 2 4 2-1a7 7 0 0 0 2 1l.7 2h5l.3-2a7 7 0 0 0 2-1l2 1 2-4z"/></svg></button></div></header>
@@ -117,6 +180,7 @@ async function loadLocation(lat,lon,name,force=false){
 function moonPhaseName(v){if(v==null||!Number.isFinite(Number(v)))return 'Unavailable';let p=((Number(v)%1)+1)%1;const names=['New Moon','Waxing Crescent','First Quarter','Waxing Gibbous','Full Moon','Waning Gibbous','Last Quarter','Waning Crescent'];return names[Math.floor((p*8+0.5)%8)]}
 function render(){
  const c=weather.current,d=weather.daily,h=weather.hourly,now=new Date();const u=tempUnit();
+ const hero=document.querySelector('.hero-main');if(hero){const code=Number(c.weather_code);hero.dataset.weather=code>=95?'storm':([71,73,75,77,85,86].includes(code)?'snow':([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code)?'rain':([45,48].includes(code)?'fog':([2,3].includes(code)?'cloud':'clear'))));}
  $('temperature').textContent=temp(c.temperature_2m)+u;$('condition').innerHTML=weatherIcon(c.weather_code)+' <span>'+(weatherText[c.weather_code]||'Current conditions')+'</span>';$('highLow').textContent='High '+temp(d.temperature_2m_max[0])+u+'  ·  Low '+temp(d.temperature_2m_min[0])+u;
  $('feels').textContent='Feels like '+temp(c.apparent_temperature)+u;$('feelsCard').textContent=temp(c.apparent_temperature)+u;$('windMain').textContent='Wind '+wind(c.wind_speed_10m);$('sun').textContent='Sunrise '+time(d.sunrise[0])+' · Sunset '+time(d.sunset[0]);$('moon').innerHTML='<svg class="wx-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg> '+moonPhaseName(d.moon_phase?.[0])+' · rises '+time(d.moonrise?.[0])+' · sets '+time(d.moonset?.[0]);$('updated').textContent='Last updated '+time(c.time);try{$('localDateTime').textContent=new Intl.DateTimeFormat([], {weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:weather.timezone}).format(new Date())+' · local time in '+current.name}catch{$('localDateTime').textContent=new Date().toLocaleString()}
  $('rainChance').textContent=fmt(h.precipitation_probability?.[nearestHour(h.time)])+'%';$('rainAmount').textContent=fmt(d.precipitation_sum[0],1)+' mm expected today';$('gusts').textContent=wind(d.wind_gusts_10m_max[0]);$('humidity').textContent=fmt(c.relative_humidity_2m)+'%';$('uv').textContent=fmt(d.uv_index_max[0],1);$('uvLabel').textContent=d.uv_index_max[0]>=6?'High — take care':'Daily maximum';
